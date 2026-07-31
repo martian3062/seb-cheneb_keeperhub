@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+*.db
+seb_cheneb.db
+
+# Node / Next.js
+console/node_modules/
+console/.next/
+console/out/
+console/build/
+.DS_Store
+
+# Foundry / Smart Contracts
+contracts/out/
+contracts/cache/
+
+# Environment & Secrets
+.env
+.env.local
