@@ -40,6 +40,19 @@ forge test --match-contract EnvelopeParityTest
 
 ---
 
+## 🔑 Integrated API Key Surfaces
+
+SEB-CHENEB supports multi-provider modular extensions powered by your API keys:
+
+- **RPC Execution**: `QUICKNODE_RPC_URL` for real-time EVM chain simulation and execution routing across mainnet/testnets.
+- **Multi-Model LLM Screening**: `GROQ_API_KEY`, `FIREWORKS_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `KIMI_API_KEY`, `QWEN_API_KEY`, `HUGGINGFACE_API_KEY` for instant rationale prompt injection screening.
+- **Vector Anomaly Baselines**: `PINECONE_API_KEY`, `CYBORGDB_API_KEY` for embedding agent historical actions and flagging outlier intent behaviors.
+- **Policy Observability & Tracing**: `BRAINTRUST_API_KEY` for policy audit evaluation logging and trace management.
+- **Contract Safety & Metadata Scraping**: `FIRECRAWL_API_KEY`, `BRIGHTDATA_API_KEY`, `ZENROWS_API_KEY` for real-time contract and token verification.
+- **Voice Escalation Alerts**: `ELEVENLABS_API_KEY`, `CARTESIA_API_KEY` for text-to-speech audio notifications on high-stakes human approval gates.
+
+---
+
 ## ⚡ Quickstart
 
 ```bash
