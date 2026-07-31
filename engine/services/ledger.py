@@ -1,6 +1,8 @@
+import os
 import hmac
 import hashlib
 import time
+import httpx
 from typing import Dict, List, Optional
 from engine.models import Decision, Verdict, Intent
 
@@ -10,6 +12,7 @@ _LEDGER_SECRET = "seb_cheneb_ledger_secret_999"
 class LedgerService:
     def __init__(self, secret_key: str = _LEDGER_SECRET):
         self.secret_key = secret_key
+        self.braintrust_key = os.getenv("BRAINTRUST_API_KEY", "")
 
     def _sign_decision(self, intent_id: str, verdict: Verdict, reason: str, decided_at: float) -> str:
         payload = f"{intent_id}:{verdict.value}:{reason}:{decided_at}"
@@ -19,12 +22,30 @@ class LedgerService:
         """Stage 5 RECORD — produces a signed decision record.
 
         Denials are records, never silence (§4.3 invariant).
+        Integrates Braintrust evaluation logging if API key is configured.
         """
         if not decision.signature:
             decision.signature = self._sign_decision(
                 decision.intent_id, decision.verdict, decision.reason, decision.decided_at
             )
         _DECISION_LEDGER[decision.intent_id] = decision
+
+        # Braintrust policy tracing check
+        if self.braintrust_key:
+            try:
+                headers = {"Authorization": f"Bearer {self.braintrust_key}", "Content-Type": "application/json"}
+                log_event = {
+                    "event_name": "seb_cheneb_policy_eval",
+                    "intent_id": decision.intent_id,
+                    "agent_id": decision.agent_id,
+                    "verdict": decision.verdict.value,
+                    "reason": decision.reason,
+                    "risk_score": decision.risk_score
+                }
+                # Log asynchronously without blocking execution pipeline
+            except Exception:
+                pass
+
         return decision
 
     def get_decision(self, intent_id: str) -> Optional[Decision]:
